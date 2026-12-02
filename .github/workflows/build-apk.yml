@@ -17,13 +17,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK
+      - name: Install NDK and build-tools
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "ndk;27.0.12077973" "build-tools;35.0.0" "platforms;android-35"
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.0.12077973" "build-tools;35.0.0" "platforms;android-35"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
