@@ -4,7 +4,7 @@ import hashlib
 import inspect
 from pathlib import Path
 
-# Reviewed official migra_helper.py in 4.29.1, 4.29.3/4.29.4 and 4.30.0 alpha.1/beta.1.
+# Reviewed official migra_helper.py in 4.29.1, 4.29.3/4.29.4 and 4.30.0 alpha.1/beta.1/beta.2/final.
 # The new agent migration propagates failures; remaining caught errors still pass
 # through this module's logger and are observed by launch_astrbot.py.
 # Unknown migration implementations must be reviewed before claiming rollback-safe success.
@@ -12,6 +12,7 @@ MIGRATION_SOURCES = frozenset((
     "00b541015b55780dd9e2bd3760b0b85d4ad929fdac65f6166b71f4fa0eb4bb70",
     "a117961dee7288ea57d4715979a4b8bfaa76be9addda9175ef619bf4550093fb",
     "aa49d497277e5b6d796f60c275b1f655e229e22270c2ce7344051ae5348d8be1",
+    "51e034b9a3c1f751236db04d5e36d78b723b18f301267df0ca190c4d7d7a0085",
 ))
 
 
