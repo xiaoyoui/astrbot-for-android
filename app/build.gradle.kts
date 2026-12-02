@@ -34,8 +34,8 @@ val managerCatalogUrl = providers.gradleProperty("managerCatalogUrl").getOrElse(
 require(managerCatalogUrl.isEmpty() || URI(managerCatalogUrl).let {
     it.scheme == "https" && !it.host.isNullOrBlank() && it.userInfo == null && it.fragment == null
 }) { "managerCatalogUrl must be an HTTPS URL without credentials or a fragment" }
-val appVersionCode = providers.gradleProperty("appVersionCode").getOrElse("10000").toInt()
-val appVersionName = providers.gradleProperty("appVersionName").getOrElse("1.0.0")
+val appVersionCode = providers.gradleProperty("appVersionCode").getOrElse("10001").toInt()
+val appVersionName = providers.gradleProperty("appVersionName").getOrElse("1.5.2")
 require(appVersionCode > 0 && appVersionName.matches(Regex("[a-zA-Z0-9._+-]{1,100}"))) { "Invalid app release version" }
 require(updateCatalogUrl.isEmpty() || URI(updateCatalogUrl).let {
     it.scheme == "https" && !it.host.isNullOrBlank() && it.userInfo == null && it.fragment == null
